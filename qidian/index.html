@@ -293,10 +293,14 @@ details p{font-size:.9rem;line-height:1.9;color:var(--muted);margin-top:12px}
 .intro{
   position:fixed;inset:0;z-index:100;display:none;
   align-items:center;justify-content:center;text-align:center;
-  background:var(--paper);
+  background:transparent;
   transition:opacity .55s ease,visibility .55s;
 }
 .js .intro{display:flex}
+.js body.is-loading main,
+.js body.is-loading .topbar,
+.js body.is-loading .progress,
+.js body.is-loading .footer{visibility:hidden}
 .intro.is-out{opacity:0;visibility:hidden;pointer-events:none}
 .intro__inner{width:min(560px,84vw);padding:40px 0}
 .intro__k{font-family:var(--sans);font-size:.72rem;letter-spacing:.14em;color:var(--muted)}
