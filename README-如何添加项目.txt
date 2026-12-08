@@ -19,7 +19,7 @@ tabs 里每个页签的 blocks 支持以下类型：
 - {type:'bullets', items:[{b:'标签',t:'内容'}]} 左侧标签行
 - {type:'steps', items:[{b:'步骤 1',t:'做什么',s:'产出：…'}]} 四步卡片（自动带鼠标光效）
 - {type:'pairs', items:[{b:'风险名',r:'风险说明',t:'对策说明'}]} 两两配对的卡片（默认两列，窄屏一列）
-- {type:'table', head:[…], rows:[[…]], caption:'表题'}  表题显示在表格上方，不写“表 1”
+- {type:'table', head:[…], rows:[[…]], caption:'表题'}  表题显示在表格上方，不写“表 1”。桌面为普通表格；手机（≤560px）自动变成逐行卡片，表头由 head 自动写进每个 td 的 data-label，不用另配。
 - {type:'image', src:'assets/shots/x.png', alt:'…', caption:'…'}
 - {type:'chart', id:'olistMonthly', title:'…', sub:'…', caption:'…', cls:'chart--tall'}
 - {type:'note', text:'…'}                     紫色提示条
@@ -49,3 +49,10 @@ tabs 里每个页签的 blocks 支持以下类型：
 七、调试
 - 地址后加 ?static=1 关闭动效和入场加载，便于截图/检查版式。
 - 直接打开 index.html 即可，无构建步骤、无外部依赖。
+
+八、手机端
+- 手机样式只在 index.html 底部的 @media 里：≤860px（卡片、详情、关于我）、≤700px（首页可滚动）、≤560px（表格逐行卡片、页签吸顶）、≤400px（小屏再收紧）、横屏 ≤500px 高、以及 (hover:none) 关闭触屏悬停。
+- 电脑版规则不要改动；新增内容块沿用现有类型即可自适应。
+- 表格不用单独做手机版，渲染器自动加 data-label；如果自己写 HTML 表格，记得给 td 加 data-label。
+- 新增图表在配置里用 NARROW（window.innerWidth < 640）判断窄屏，参考 olist-charts.js 里的月度图、热力图、品类折线。
+- 验收：390×844、375×667、320×568 与横屏 844×390 无横向溢出、无 JS 报错；1440×900 桌面版不变。

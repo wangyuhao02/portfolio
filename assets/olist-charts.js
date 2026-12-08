@@ -19,6 +19,7 @@
   };
   var CH = {}, TIMERS = {};
   var REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches || /static=1/.test(location.search);
+  var NARROW = window.innerWidth < 640;
   var C = {cobalt:'#1F3BFF', red:'#C2412C', slate:'#2E454E', muted:'#8A9299'};
   var MONO = 'IBM Plex Mono, Consolas, monospace';
   var SANS = 'Inter, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif';
@@ -56,7 +57,7 @@
         return '<b>'+d.m+'</b><br>收入 R$ '+fmt(Math.round(d.revenue))+'<br>有效订单 '+fmt(d.orders)+' 笔<br>延迟率 '+pct(d.late)+'% · 差评率 '+pct(d.bad)+'%';
       }}),
       legend:{right:0,top:0,itemWidth:10,itemHeight:10,textStyle:{color:'#5F656B',fontSize:12}},
-      xAxis:{type:'category',data:months,axisLabel:{color:'#5F656B',fontFamily:MONO,fontSize:10,interval:2},axisLine:{lineStyle:{color:'#D3D7DB'}},axisTick:{show:false}},
+      xAxis:{type:'category',data:months,axisLabel:{color:'#5F656B',fontFamily:MONO,fontSize:10,interval:NARROW?4:2},axisLine:{lineStyle:{color:'#D3D7DB'}},axisTick:{show:false}},
       yAxis:[
         axis({type:'value',name:'收入 · 万雷亚尔',nameTextStyle:{color:'#5F656B',fontSize:10,fontFamily:MONO},axisLabel:{color:'#5F656B',fontFamily:MONO,fontSize:10,formatter:function(v){return (v/10000).toFixed(0)+'万';}}}),
         axis({type:'value',name:'比例 %',nameTextStyle:{color:'#5F656B',fontSize:10,fontFamily:MONO},min:0,max:function(v){return Math.ceil(v.max*1.2);},splitLine:{show:false},axisLabel:{color:'#5F656B',fontFamily:MONO,fontSize:10,formatter:'{value}%'}})
@@ -87,7 +88,7 @@
       xAxis:{type:'category',data:delayNames,axisLabel:{color:'#232527',fontSize:12,interval:0},axisLine:{lineStyle:{color:'#D3D7DB'}},axisTick:{show:false}},
       yAxis:[
         axis({type:'value',name:'差评率 %',nameTextStyle:{color:'#5F656B',fontSize:10,fontFamily:MONO},max:100,axisLabel:{color:'#5F656B',fontFamily:MONO,fontSize:11,formatter:'{value}%'}}),
-        axis({type:'value',name:'平均评分',nameTextStyle:{color:'#5F656B',fontSize:10,fontFamily:MONO},min:0,max:5,splitLine:{show:false},axisLabel:{color:'#5F656B',fontFamily:MONO,fontSize:11}})
+        axis({type:'value',name:NARROW?'':'平均评分',nameTextStyle:{color:'#5F656B',fontSize:10,fontFamily:MONO},min:0,max:5,splitLine:{show:false},axisLabel:{color:'#5F656B',fontFamily:MONO,fontSize:11}})
       ],
       series:[
         {name:'差评率',type:'bar',barWidth:'44%',data:D.delay.map(function(d){return d.bad;}),itemStyle:{color:C.cobalt},label:{show:true,position:'top',formatter:'{c}%',color:'#5F656B',fontFamily:MONO,fontSize:11}},
@@ -100,9 +101,9 @@
     return {
       animation:!REDUCE, textStyle:{fontFamily:SANS},
       tooltip:tip({trigger:'item',formatter:function(p){return '<b>'+p.data[0]+'</b><br>有效订单 '+fmt(p.data[1])+' 笔';}}),
-      calendar:{range:['2017-01-01','2018-08-31'],left:44,right:16,top:26,bottom:42,cellSize:['auto',13],splitLine:{show:false},itemStyle:{borderWidth:2,borderColor:'#FFFFFF'},
-        dayLabel:{firstDay:1,nameMap:['日','一','二','三','四','五','六'],color:'#5F656B',fontFamily:MONO,fontSize:10},
-        monthLabel:{nameMap:'cn',color:'#5F656B',fontFamily:MONO,fontSize:10},yearLabel:{show:false}},
+      calendar:{range:['2017-01-01','2018-08-31'],left:NARROW?28:44,right:NARROW?8:16,top:NARROW?8:26,bottom:42,cellSize:['auto',NARROW?9:13],splitLine:{show:false},itemStyle:{borderWidth:2,borderColor:'#FFFFFF'},
+        dayLabel:{firstDay:1,nameMap:['日','一','二','三','四','五','六'],color:'#5F656B',fontFamily:MONO,fontSize:NARROW?9:10},
+        monthLabel:{show:!NARROW,nameMap:'cn',color:'#5F656B',fontFamily:MONO,fontSize:10},yearLabel:{show:false}},
       visualMap:{type:'piecewise',orient:'horizontal',left:'center',bottom:0,itemWidth:11,itemHeight:11,textStyle:{color:'#5F656B',fontFamily:MONO,fontSize:10},
         pieces:[{min:350,label:'350+',color:'#1F3BFF'},{min:220,max:349,label:'220–349',color:'#4A66FF'},{min:150,max:219,label:'150–219',color:'#8FA2FF'},{min:80,max:149,label:'80–149',color:'#C9D3FF'},{max:79,label:'<80',color:'#EDF1FF'}]},
       series:[{type:'heatmap',coordinateSystem:'calendar',data:D.daily}]
@@ -445,15 +446,17 @@
     ];
     return {
       animation:!REDUCE, textStyle:{fontFamily:SANS},
-      legend:{type:'scroll',top:0,left:0,right:0,itemWidth:10,itemHeight:10,textStyle:{color:'#5F656B',fontSize:11.5}},
-      grid:{left:8,right:38,top:42,bottom:8,containLabel:true},
+      legend:NARROW
+        ? {type:'plain',top:0,left:0,right:0,itemWidth:9,itemHeight:9,itemGap:8,textStyle:{color:'#5F656B',fontSize:10.5}}
+        : {type:'scroll',top:0,left:0,right:0,itemWidth:10,itemHeight:10,textStyle:{color:'#5F656B',fontSize:11.5}},
+      grid:{left:8,right:38,top:NARROW?38:42,bottom:8,containLabel:true},
       tooltip:tip({trigger:'axis',axisPointer:{type:'line',lineStyle:{color:'#8A9299',type:'dashed'}},formatter:function(ps){
         return '<b>'+ps[0].axisValue+'</b>'+ps.map(function(p){
           return '<br>'+p.marker+p.seriesName+' R$ '+fmt(Math.round(p.value));
         }).join('');
       }}),
       xAxis:{type:'category',data:months,axisLine:{lineStyle:{color:'#D3D7DB'}},axisTick:{show:false},
-        axisLabel:{color:'#5F656B',fontFamily:MONO,fontSize:10,interval:2}},
+        axisLabel:{color:'#5F656B',fontFamily:MONO,fontSize:10,interval:NARROW?4:2}},
       yAxis:axis({type:'value',axisLabel:{color:'#5F656B',fontFamily:MONO,fontSize:10,formatter:function(v){return (v/10000).toFixed(0)+'万';}}}),
       series:series.map(function(d){
         return {name:d.name,type:'line',smooth:true,symbol:'circle',symbolSize:3,data:d.data,

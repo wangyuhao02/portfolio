@@ -49,7 +49,7 @@ img{display:block;max-width:100%}
 .head-meta{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--muted);white-space:nowrap}
 
 /* app/views */
-.app{position:relative;z-index:2;height:100dvh;padding-top:64px}
+.app{position:relative;z-index:2;height:100vh;height:100dvh;padding-top:64px}
 .views{position:relative;height:100%}
 .view{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(12px);
   transition:opacity .95s ease,transform .95s cubic-bezier(.2,.7,.2,1),visibility .95s;overflow:hidden}
@@ -379,18 +379,39 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
   .head-meta,.logo small{display:none}
   .topnav button{padding:7px 10px;font-size:12px}
   .home-view .wrap,.projects-view .wrap,.about-view .wrap{padding-left:16px;padding-right:16px}
-  .section-grid{grid-template-columns:1fr;grid-template-rows:none;overflow:auto;gap:10px}
-  .section-card{min-height:150px}
+  .projects-view .wrap{overflow-y:auto;overflow-x:hidden;padding-bottom:22px;-webkit-overflow-scrolling:touch}
+  .section-grid{flex:0 0 auto;display:flex;flex-direction:column;gap:12px;overflow:visible}
+  .section-card{min-height:0;flex:0 0 auto;padding:18px 16px;border-radius:16px}
   .section-card:hover{transform:scale(1.04)}
+  .card-art{display:none}
+  .card-projects{gap:5px}
+  .card-projects span{line-height:1.55}
   .section-head{flex-direction:column;align-items:flex-start;gap:6px}
-  .project-metrics{grid-template-columns:1fr}
+  .project-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .project-metrics div{padding:12px 10px}
+  .project-metrics small{font-size:8.5px;letter-spacing:.03em}
+  .project-metrics b{font-size:clamp(1.15rem,5.2vw,1.6rem)}
   .steps{grid-template-columns:1fr 1fr}
   .pairs{grid-template-columns:1fr}
-  .about-grid{grid-template-columns:1fr}
-  .about-left{position:static;max-width:340px}
   .values{grid-template-columns:1fr 1fr}
-  .detail-bar{padding:8px 16px;flex-wrap:wrap}
-  .detail-wrap{padding:18px 16px 60px}
+  .about-grid{grid-template-columns:1fr}
+  .about-left{position:static;max-width:none;display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 16px;align-items:center;padding-bottom:2px}
+  .about-photo{width:104px;max-width:104px;border-radius:12px;box-shadow:0 8px 20px rgba(60,40,140,.08)}
+  .about-id{min-width:0}
+  .about-name{margin:0 0 6px;font-size:1.3rem}
+  .about-contact{margin-top:0;gap:2px;font-size:13.5px}
+  .about-skills{grid-column:1 / -1;margin-top:12px;padding-top:10px}
+  .skill-label{margin-bottom:7px}
+  .skill-list{flex-direction:row;flex-wrap:wrap;gap:6px}
+  .skill-list span{font-size:12.5px;background:var(--soft);border:1px solid var(--purple3);border-radius:999px;padding:4px 10px}
+  .skill-list span::before{display:none}
+  .about-right h1{font-size:clamp(1.9rem,8vw,2.4rem);margin-top:6px}
+  .edu{grid-template-columns:1fr;gap:3px}
+  .edu em{order:-1;font-size:10.5px;letter-spacing:.02em}
+  .eng{padding:10px 12px}
+  .detail-bar{padding:8px 16px;flex-wrap:wrap;row-gap:4px}
+  .detail-wrap{padding:18px 16px calc(56px + env(safe-area-inset-bottom))}
+  .detail-scroll{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .back{font-size:16px}
   .crumb{order:3;flex-basis:100%;font-size:10.5px;letter-spacing:.06em;text-align:center}
   .project-switch{margin-left:auto}
@@ -398,6 +419,7 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
   .project-head h1{font-size:2rem}
   .project-tabs button{font-size:12.5px;padding:7px 11px}
   .project-switch::before{display:none}
+  .bullet{grid-template-columns:96px 1fr;gap:14px}
   .logic{gap:8px;padding:12px 13px}
   .logic-tag{flex-basis:100%;padding-top:0}
   .logic li{font-size:12px;padding:3px 7px}
@@ -405,8 +427,82 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
   .logic li+li::before{left:-13px;font-size:11px}
   .about-view .wrap{overflow:auto}
 }
+@media (max-width:700px){
+  .home-view .wrap{overflow-y:auto;overflow-x:hidden;padding-bottom:16px;-webkit-overflow-scrolling:touch}
+  .home-main{flex:1 0 auto}
+  .orb{width:min(46vw,240px)}
+  .orb-wrap{padding:4px 0 2px}
+}
 @media (max-width:560px){
   .steps{grid-template-columns:1fr}
+  .step{min-height:0;padding:16px 14px}
+  .bullet{grid-template-columns:1fr;gap:4px;padding:11px 0}
+  .bullet b{font-size:12px}
+  .project-tabs{margin:0 -16px 20px;padding:10px 16px}
+  .project-tabs button{font-size:12px;padding:7px 10px}
+  .table-wrap{overflow:visible;border:0;background:transparent}
+  table{display:block;min-width:0;width:100%;font-size:13px}
+  table thead{display:none}
+  table tbody{display:block}
+  table tr{display:block;background:#fff;border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-bottom:9px}
+  table td{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;align-items:start;padding:9px 12px;border-bottom:1px solid var(--rule2);overflow-wrap:anywhere}
+  table td::before{content:attr(data-label);font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;line-height:1.7;color:var(--muted)}
+  table tr td:last-child{border-bottom:0}
+  table td.num{white-space:normal}
+  .table-cap{font-size:13px}
+  .chartbox{padding:12px 10px 6px;margin:16px 0}
+  .chart-head h4{font-size:14px}
+  .note{font-size:13px;padding:10px 12px}
+  .lead{font-size:16px;line-height:1.85}
+  .block p{font-size:14px}
+  .tool{width:calc(33.333% - 7px);height:74px}
+  .value{padding:11px;min-height:0}
+  .value:hover{transform:none}
+  .about-view .wrap{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  .detail-bar{gap:10px}
+  .back{font-size:15px;padding:7px 9px}
+  .picker-panel{padding:18px;border-radius:18px}
+}
+@media (max-width:400px){
+  .home-copy h1{font-size:2.35rem}
+  .home-copy .eyebrow{margin-bottom:10px}
+  .orb{width:min(42vw,180px)}
+  .directions span{min-height:60px;padding:12px 14px}
+  .home-facts{margin-top:14px}
+  .project-metrics b{font-size:1.1rem}
+  .detail-bar{gap:8px}
+  .back{font-size:14px;padding:6px 7px}
+  .project-switch{gap:4px}
+  .project-switch button{font-size:11.5px;padding:5px 8px}
+  .crumb{font-size:9.5px}
+  table td{grid-template-columns:64px minmax(0,1fr);gap:8px;padding:8px 10px}
+  .about-left{grid-template-columns:88px minmax(0,1fr)}
+  .about-photo{width:88px;max-width:88px}
+  .about-contact{font-size:12.5px}
+  .values{grid-template-columns:1fr}
+}
+@media (max-height:500px) and (max-width:1000px){
+  .home-view .wrap{overflow-y:auto;padding-top:12px;padding-bottom:12px}
+  .home-main{flex:1 0 auto;grid-template-columns:1fr;align-content:start;gap:12px}
+  .orb-wrap,.marquee{display:none}
+  .home-copy h1{font-size:2.4rem}
+  .home-copy .eyebrow{margin-bottom:10px}
+  .directions{margin-bottom:14px}
+  .directions span{min-height:56px;padding:11px 14px}
+  .home-facts{margin-top:12px}
+  .about-view .wrap,.projects-view .wrap{overflow-y:auto}
+}
+@media (hover:none){
+  .section-card:hover{transform:none;box-shadow:none;border-color:var(--rule)}
+  .card-hover{display:none}
+  .glow::before{display:none}
+  .bullet.glow:hover,.note.glow:hover,.pair.glow:hover,.project-metrics div.glow:hover{background-color:inherit;box-shadow:none}
+  .step.glow:hover{transform:none;background:rgba(255,255,255,.85);box-shadow:none}
+  .value:hover{transform:none;background:rgba(255,255,255,.8);box-shadow:none}
+  .tool:hover{transform:none;border-color:var(--rule);box-shadow:none}
+  .shot:hover img{transform:none}
+  .project-content>.full-link:hover{transform:none}
+  .picker-item:hover{transform:none}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -491,10 +587,12 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
         <div class="about-grid">
           <aside class="about-left">
             <img class="about-photo" src="assets/photo/life.jpg" alt="王昱昊生活照">
-            <div class="about-name">王昱昊</div>
-            <div class="about-contact">
-              <a href="tel:17852860851">17852860851</a>
-              <a href="mailto:wangyuhao0202@126.com">wangyuhao0202@126.com</a>
+            <div class="about-id">
+              <div class="about-name">王昱昊</div>
+              <div class="about-contact">
+                <a href="tel:17852860851">17852860851</a>
+                <a href="mailto:wangyuhao0202@126.com">wangyuhao0202@126.com</a>
+              </div>
             </div>
             <div class="about-skills">
               <div class="skill-label">SKILLS / 技能</div>

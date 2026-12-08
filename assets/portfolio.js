@@ -970,7 +970,7 @@
       if(b.type==='steps') return '<div class="block"><div class="steps">'+b.items.map(function(i){return '<div class="step glow"><b>'+esc(i.b)+'</b><h4>'+esc(i.t)+'</h4>'+(i.s?'<span>'+esc(i.s)+'</span>':'')+'</div>';}).join('')+'</div></div>';
       if(b.type==='table'){
         return '<div class="block">'+(b.caption?'<p class="table-cap">'+esc(b.caption)+'</p>':'')+'<div class="table-wrap glow"><table><thead><tr>'+b.head.map(function(h){return '<th>'+esc(h)+'</th>';}).join('')+'</tr></thead><tbody>'+
-          b.rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+
+          b.rows.map(function(r){return '<tr>'+r.map(function(c,i){return '<td data-label="'+esc(b.head[i]||'')+'">'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+
           '</tbody></table></div></div>';
       }
       if(b.type==='note') return '<p class="note glow">'+esc(b.text)+'</p>';
